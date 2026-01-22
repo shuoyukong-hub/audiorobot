@@ -1,0 +1,23 @@
+cd /root/autodl-tmp/qwen
+
+cat > .gitignore <<'EOF'
+# Python
+__pycache__/
+*.pyc
+
+# 模型 / 权重 / 数据
+*.pt
+*.bin
+*.ckpt
+*.safetensors
+*.onnx
+*.wav
+
+# 第三方大模型/仓库
+mod/
+
+# cache
+.cache/
+models/
+checkpoints/
+EOF
