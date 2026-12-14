@@ -1,23 +1,59 @@
-cd /root/autodl-tmp/qwen
-
-cat > .gitignore <<'EOF'
-# Python
+# Python, local environments and build outputs
 __pycache__/
-*.pyc
+*.py[cod]
+*.o
+/audio_client
+.venv*/
+venv/
+.separation-deps/
+.cache/
+.pytest_cache/
+.coverage
+build/
+dist/
+*.egg-info/
+.vscode/
+.idea/
 
-# 模型 / 权重 / 数据
+# Local settings and credentials
+.env
+.env.*
+runtime.local.json
+*.key
+*.pem
+
+# Weights and external model repositories
+mod/
+models/
+checkpoints/
 *.pt
+*.pth
 *.bin
 *.ckpt
 *.safetensors
 *.onnx
+*.gguf
+
+# Private inputs, voiceprints, history, retrieval indices and logs
+local_state/
+verification/
+recorded_audio/
+recordings/
+data/
+speaker_profiles/
+speaker_registry.json
+memories*/
+memory.json
+documents/
+vector_db/
 *.wav
-
-# 第三方大模型/仓库
-mod/
-
-# cache
-.cache/
-models/
-checkpoints/
-EOF
+*.mp3
+*.flac
+*.m4a
+*.pcm
+*.ogg
+*.npy
+*.npz
+*.pkl
+*.log
+*.jsonl
