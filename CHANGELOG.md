@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2026-12-14 · 清理旧脚本
+
+- 移除旧版 `audio/` 客户端、服务端及过期说明，删除录音示例 `test.py` 和旧合成服务 `voicetest.py`。统一使用 `python run_local.py all` 启动，单独启动合成服务可用 `python run_local.py tts`。
+- 清除误提交的 pip 安装日志 `=4.51.0`。将 13 个回归测试文件移至 [tests/](tests/)，原有的仓库根目录测试发现命令仍可使用。
+- 保留独立的双人回放验证工具和 Linux ALSA 客户端。需要查阅历史示例时，可打开[清理前的版本](https://github.com/shuoyukong-hub/audiorobot/tree/ef90f0484c84fe55e0cca25f30abd4e9fa8ac98c)。
+
 ## 2026-12-14 · 多说话人对话与三人抢话
 
 本次将本地复测过的多说话人版本同步到仓库根目录，保留早期客户端和服务示例。

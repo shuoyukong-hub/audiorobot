@@ -2,7 +2,7 @@
 
 同一支麦克风前，几个人可以轮流提问。遇到抢话时，系统尝试分离音轨、确认每个人的身份，再按身份检索对话记录并依次播报。当前使用共享扬声器，在场的人都能听见回复。声纹匹配会出错，请勿用它认证身份或播报敏感信息。
 
-[更新记录与三人抢话复测](CHANGELOG.md) · [本地配置模板](runtime.example.json) · [旧版根目录](https://github.com/shuoyukong-hub/audiorobot/tree/80a475ca426c9d3e29cc27a7a302842917ad645f)
+[更新记录与三人抢话复测](CHANGELOG.md) · [本地配置模板](runtime.example.json) · [回归测试](tests/)
 
 ## 一轮对话怎样处理
 
@@ -62,12 +62,15 @@ python run_local.py all
 - 启动器默认使用 `COMBOT_MEMORY_V2=1` 和 `COMBOT_MEMORY_MODE=personal_rag`。可切换到 `fixed` 或 `summary`。三种策略分别保存历史，不自动导入旧版记忆。
 - 设置 `COMBOT_TRIPLE_REFINE=0` 可关闭三人尾音保护和残差分离复核。原有的分离候选流程仍会运行。
 - 默认在 `local_state/` 保存录音、声纹和个人记录。终端也可能打印转写和回复。请限制本机访问，分享前检查日志及 Git 暂存区。
-- 根目录是当前版本。`audio/`、`test.py` 和 `voicetest.py` 保留为早期示例。
 
 ## 回归测试
 
+在仓库根目录运行以下命令，自动发现 [tests/](tests/) 中的测试。
+
 ```powershell
-python -m unittest discover -s . -p "test_*.py"
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
 测试覆盖端点、分离候选、声纹校验、中文问句复核、记忆归属、播放队列和配置。测试中的替身模型用于核对处理逻辑。实际设备和录音上的效果需要另行验证。
+
+[verify_dialogue.py](verify_dialogue.py) 是独立的双人回放验证工具。运行前请先关闭语音服务，准备 16 kHz 单声道 WAV 和逐轮标注。该工具会启动本机服务并通过默认输出设备播放回复。
